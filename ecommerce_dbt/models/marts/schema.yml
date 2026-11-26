@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: fct_issued_loans
+    description: "Таблиця фактів, що містить історію всіх виданих мікрокредитів з прив'язкою до позичальників і типів кредитів."
+    columns:
+      - name: loan_id
+        description: "Унікальний ідентифікатор кредиту"
+        tests:
+          - unique
+          - not_null
+      - name: borrower_id
+        description: "Ідентифікатор позичальника (зв'язок з dim_borrowers)"
+      - name: loan_type_id
+        description: "Ідентифікатор типу кредиту (зв'язок з dim_loan_types)"
+      - name: amount
+        description: "Сума виданого кредиту"
+      - name: issued_at
+        description: "Дата видачі кредиту"
+
+  - name: dim_borrowers
+    description: "Вимір позичальників (очищений від дублікатів)."
+    columns:
+      - name: borrower_id
+        description: "Унікальний ідентифікатор позичальника"
+        tests:
+          - unique
+          - not_null
+      - name: full_name
+        description: "ПІБ позичальника"
+
+  - name: dim_loan_types
+    description: "Довідник типів мікрокредитів."
